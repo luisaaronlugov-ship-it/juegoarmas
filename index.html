@@ -191,7 +191,7 @@
             </div>
 
             <!-- Weapon Slots P2 (Bottom Left/Center) -->
-            <div id="p2-slots" class="absolute bottom-3 left-3 flex gap-1 pointer-events-none z-30"></div>
+            <div id="p2-slots" class="absolute bottom-3 left-3 flex gap-1 pointer-events-auto z-30"></div>
 
             <!-- Ammo & Weapon Name P2 -->
             <div class="absolute bottom-3 right-3 glass-panel px-4 py-2 rounded-xl text-right min-w-[130px] border-amber-500/30">
@@ -1865,14 +1865,14 @@
             document.getElementById('p1-max-range').textContent = `${s1.maxRange}m`;
             document.getElementById('p1-reloading').classList.toggle('hidden', !p1.reloading);
 
-            // Render 5 Slots P1
+            // Render 5 Slots P1 (Interactive Touch & Click Buttons)
             const slotsEl = document.getElementById('p1-slots');
             slotsEl.innerHTML = loadout.map((id, i) => {
                 const def = WEAPON_DEFS.find(w => w.id === id);
                 const active = i === p1.slotIdx ? 'slot-active' : 'border-white/15';
-                return `<div class="glass-panel px-2.5 py-1 rounded-lg border text-[10px] sm:text-xs font-bold ${active}">
+                return `<button type="button" onclick="equipWeapon(p1, ${i})" ontouchstart="event.preventDefault();event.stopPropagation();equipWeapon(p1, ${i})" class="glass-panel px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-xl border text-[11px] sm:text-xs font-bold active:scale-95 transition touch-manipulation cursor-pointer ${active}">
                     <span class="text-cyan-400 mr-1">${i + 1}</span>${def.name.split(' ')[0]}
-                </div>`;
+                </button>`;
             }).join('');
 
             // ADS Scope Overlay P1
@@ -1904,7 +1904,7 @@
                 if (p2Slots) {
                     p2Slots.innerHTML = loadout.map((id, i) => {
                         const active = i === p2.slotIdx ? 'border-amber-400 bg-amber-500/25 text-white' : 'border-white/15 text-slate-400';
-                        return `<div class="glass-panel px-2 py-0.5 rounded border text-[10px] font-bold ${active}">${i + 1}</div>`;
+                        return `<button type="button" onclick="equipWeapon(p2, ${i})" ontouchstart="event.preventDefault();event.stopPropagation();equipWeapon(p2, ${i})" class="glass-panel px-2.5 py-1.5 rounded-lg border text-[11px] font-bold active:scale-95 transition touch-manipulation cursor-pointer ${active}">${i + 1}</button>`;
                     }).join('');
                 }
             }
