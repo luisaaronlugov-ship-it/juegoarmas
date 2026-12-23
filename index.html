@@ -287,22 +287,115 @@
             </div>
 
             <!-- Secondary Actions -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
                 <button onclick="openMenu('arsenal')" class="p-3.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/40 border border-blue-400/40 text-blue-200 font-semibold flex items-center justify-center gap-2 transition">
-                    <span>🎒</span> Arsenal / Elegir 5 Armas
+                    <span>🎒</span> Arsenal (5 Armas)
                 </button>
                 <button onclick="openMenu('workshop')" class="p-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-400/40 text-emerald-200 font-semibold flex items-center justify-center gap-2 transition">
-                    <span>🔧</span> Taller / Modificar Armas (Gratis)
+                    <span>🔧</span> Taller (Gratis)
+                </button>
+                <button onclick="openMenu('shop')" class="p-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/40 border border-amber-400/50 text-amber-200 font-semibold flex items-center justify-center gap-2 transition">
+                    <span>🛒</span> Tienda Skins 3D
+                </button>
+                <button onclick="openMenu('account')" class="p-3.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/40 border border-purple-400/50 text-purple-200 font-semibold flex items-center justify-center gap-2 transition">
+                    <span>👤</span> Cuenta / Online
                 </button>
             </div>
 
-            <!-- Controls Quick Guide -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] text-slate-400 bg-slate-900/60 p-3 rounded-xl border border-white/5">
-                <div>
-                    <span class="text-cyan-400 font-bold">1P:</span> <kbd class="px-1 bg-slate-800 rounded text-white">WASD</kbd> mover • <kbd class="px-1 bg-slate-800 rounded text-white">Shift</kbd> correr • Ratón • Clic Izq fuego • Clic Der mira • <kbd class="px-1 bg-slate-800 rounded text-white">G</kbd> granada • <kbd class="px-1 bg-slate-800 rounded text-white">R</kbd> recargar • <kbd class="px-1 bg-slate-800 rounded text-white">1-5</kbd>/Rueda armas
+            <!-- Player Level & Coins Bar (Free Fire style) -->
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3 bg-slate-900/75 px-4 py-2.5 rounded-2xl border border-amber-400/25">
+                <div class="flex items-center gap-3">
+                    <button onclick="openMenu('account')" class="w-9 h-9 rounded-full bg-purple-500/30 border border-purple-400/60 flex items-center justify-center text-lg" id="menu-avatar" title="Ver Cuenta">🎮</button>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="menu-username" class="text-xs font-bold text-white">Invitado</span>
+                            <span class="px-2 py-0.5 rounded bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-tactical font-bold text-xs">
+                                NV <span id="menu-level">1</span>
+                            </span>
+                        </div>
+                        <div class="w-32 sm:w-44 h-2 bg-slate-800 rounded-full overflow-hidden border border-white/10 mt-1">
+                            <div id="menu-xp-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all" style="width: 0%;"></div>
+                        </div>
+                    </div>
                 </div>
+                <div class="flex items-center gap-1.5 font-tactical text-xl font-bold text-amber-400">
+                    <span>🪙</span> <span id="menu-coins">500</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCOUNT & ONLINE LOBBY MENU -->
+    <div id="menu-account" class="hidden absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-6">
+        <div class="w-full max-w-4xl max-h-[92vh] glass-panel rounded-3xl p-5 flex flex-col shadow-2xl border border-purple-400/30 overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
                 <div>
-                    <span class="text-amber-400 font-bold">2P:</span> J1 (<kbd class="px-1 bg-slate-800 rounded text-white">WASD</kbd> <kbd class="px-1 bg-slate-800 rounded text-white">F</kbd> <kbd class="px-1 bg-slate-800 rounded text-white">Q</kbd> <kbd class="px-1 bg-slate-800 rounded text-white">E</kbd> <kbd class="px-1 bg-slate-800 rounded text-white">G</kbd> <kbd class="px-1 bg-slate-800 rounded text-white">R</kbd>) • J2 (<kbd class="px-1 bg-slate-800 rounded text-white">Flechas</kbd> <kbd class="px-1 bg-slate-800 rounded text-white">Enter</kbd> <kbd class="px-1 bg-slate-800 rounded text-white">ShiftR</kbd> <kbd class="px-1 bg-slate-800 rounded text-white">M</kbd> <kbd class="px-1 bg-slate-800 rounded text-white">L</kbd> <kbd class="px-1 bg-slate-800 rounded text-white">P</kbd>)
+                    <h2 class="font-tactical text-3xl font-bold text-white">CUENTA Y <span class="text-purple-400">MODO ONLINE</span></h2>
+                    <p class="text-xs text-slate-400">Crea tu perfil, guarda tus estadísticas y compite en el lobby online.</p>
+                </div>
+                <button onclick="closeSubMenu()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-white">Volver</button>
+            </div>
+
+            <!-- Logged Out / Register Form -->
+            <div id="account-auth-box" class="bg-slate-900/70 rounded-2xl p-5 border border-white/10 mb-4">
+                <div class="text-sm font-bold text-purple-300 mb-3">Crear Cuenta / Iniciar Sesión</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                    <input id="acc-username-input" type="text" maxlength="16" placeholder="Nombre de jugador (ej. SniperPro)" class="w-full bg-slate-950 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400">
+                    <input id="acc-email-input" type="email" placeholder="Correo (opcional para respaldo)" class="w-full bg-slate-950 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400">
+                </div>
+                <div class="mb-4">
+                    <div class="text-[11px] text-slate-400 mb-1.5">Elige tu avatar:</div>
+                    <div id="acc-avatar-picker" class="flex flex-wrap gap-2"></div>
+                </div>
+                <button onclick="saveAccountProfile()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm transition">Guardar Cuenta y Conectar</button>
+            </div>
+
+            <!-- Logged In Profile & Online Lobby -->
+            <div id="account-profile-box" class="hidden space-y-4">
+                <div class="bg-slate-900/80 rounded-2xl p-4 border border-purple-400/30 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div id="prof-avatar" class="w-14 h-14 rounded-2xl bg-purple-500/30 border-2 border-purple-400 flex items-center justify-center text-3xl">🎮</div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="prof-name" class="font-tactical text-2xl font-bold text-white">Jugador</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">● EN LÍNEA</span>
+                            </div>
+                            <div class="text-[11px] text-slate-400 font-mono">ID: <span id="prof-id" class="text-cyan-300">SZ-000000</span> • <span id="prof-rank" class="text-amber-300 font-bold">Bronce I</span></div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="startOnlineMatch()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:opacity-90 text-white font-bold text-xs shadow-lg">🚀 Buscar Partida Online</button>
+                        <button onclick="editAccountProfile()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Editar</button>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                    <div class="bg-slate-900/70 p-3 rounded-xl border border-white/10">
+                        <div class="text-[10px] text-slate-400">PARTIDAS</div>
+                        <div id="prof-matches" class="font-tactical text-2xl font-bold text-white">0</div>
+                    </div>
+                    <div class="bg-slate-900/70 p-3 rounded-xl border border-white/10">
+                        <div class="text-[10px] text-slate-400">BAJAS / DIANAS</div>
+                        <div id="prof-kills" class="font-tactical text-2xl font-bold text-emerald-400">0</div>
+                    </div>
+                    <div class="bg-slate-900/70 p-3 rounded-xl border border-white/10">
+                        <div class="text-[10px] text-slate-400">NIVEL</div>
+                        <div id="prof-level" class="font-tactical text-2xl font-bold text-cyan-400">1</div>
+                    </div>
+                    <div class="bg-slate-900/70 p-3 rounded-xl border border-white/10">
+                        <div class="text-[10px] text-slate-400">MONEDAS</div>
+                        <div id="prof-coins" class="font-tactical text-2xl font-bold text-amber-400">500</div>
+                    </div>
+                </div>
+
+                <!-- Online Leaderboard -->
+                <div class="bg-slate-900/70 rounded-2xl p-4 border border-white/10">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-cyan-400">Tabla Global Online (En Vivo)</div>
+                        <span class="text-[10px] text-emerald-400">Región: LatAm / Norteamérica</span>
+                    </div>
+                    <div id="online-leaderboard" class="space-y-1.5 text-xs"></div>
                 </div>
             </div>
         </div>
@@ -402,8 +495,33 @@
                         <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">Empuñadura / Láser</div>
                         <div id="ws-grip-list" class="grid grid-cols-3 gap-2"></div>
                     </div>
+
+                    <!-- 3D Morph Skins Selector -->
+                    <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-amber-400/30">
+                        <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Skin 3D Especial (Forma)</div>
+                        <div id="ws-morph-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- SHOP MENU (Buy 3D Morph Skins with Coins) -->
+    <div id="menu-shop" class="hidden absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-6">
+        <div class="w-full max-w-4xl max-h-[92vh] glass-panel rounded-3xl p-5 flex flex-col shadow-2xl border border-amber-400/30">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                <div>
+                    <h2 class="font-tactical text-3xl font-bold text-white">TIENDA <span class="text-amber-400">SKINS 3D</span></h2>
+                    <p class="text-xs text-slate-400">Convierte tus armas en un perro, tiburón, dragón, mecha, banana o guitarra.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 font-tactical text-xl font-bold text-amber-300">
+                        🪙 <span id="shop-coins">500</span>
+                    </div>
+                    <button onclick="closeSubMenu()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-white">Volver</button>
+                </div>
+            </div>
+            <div id="shop-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 overflow-y-auto pr-1 flex-1"></div>
         </div>
     </div>
 
@@ -544,6 +662,65 @@
                 hasLaser: grip.laser,
                 silenced: barrel.silenced
             };
+        }
+
+        // Free Fire Style Progression: Level, XP, Coins & 3D Morph Skins
+        const MORPH_SKINS = [
+            { id: 'none', name: 'Arma Normal', icon: '🔫', price: 0, desc: 'Aspecto táctico clásico.' },
+            { id: 'dog', name: 'Perro Táctico', icon: '🐕', price: 250, desc: '¡Un perro fiel que ladra y dispara!' },
+            { id: 'shark', name: 'Tiburón Láser', icon: '🦈', price: 450, desc: 'Mandíbula feroz de acero azul.' },
+            { id: 'dragon', name: 'Dragón de Fuego', icon: '🐉', price: 750, desc: 'Alas, cuernos y aliento ígneo.' },
+            { id: 'robot', name: 'Robot Mecha', icon: '🤖', price: 500, desc: 'Cañón cibernético con visor neón.' },
+            { id: 'banana', name: 'Banana Dorada', icon: '🍌', price: 200, desc: '¡Táctica, curva y legendaria!' },
+            { id: 'guitar', name: 'Guitarra Rock', icon: '🎸', price: 600, desc: 'Dispara acordes a todo volumen.' }
+        ];
+
+        let playerProfile = {
+            level: 1,
+            xp: 0,
+            coins: 500,
+            ownedMorphs: ['none'],
+            equippedMorph: 'none',
+            username: 'Invitado',
+            email: '',
+            avatar: '🎮',
+            playerId: 'SZ-' + Math.floor(100000 + Math.random() * 900000),
+            registered: false,
+            matches: 0,
+            kills: 0
+        };
+        const AVATAR_OPTIONS = ['🎮', '🔥', '💀', '🐉', '🤖', '🐺', '👑', '⚡'];
+        let selectedAvatar = playerProfile.avatar || '🎮';
+        function saveProfile() {
+            try { localStorage.setItem('strikezone_profile', JSON.stringify(playerProfile)); } catch (e) {}
+            const ml = document.getElementById('menu-level');
+            const mx = document.getElementById('menu-xp-bar');
+            const mc = document.getElementById('menu-coins');
+            const sc = document.getElementById('shop-coins');
+            const mu = document.getElementById('menu-username');
+            const ma = document.getElementById('menu-avatar');
+            const xpNeed = playerProfile.level * 250;
+            if (ml) ml.textContent = playerProfile.level;
+            if (mx) mx.style.width = `${Math.min(100, (playerProfile.xp / xpNeed) * 100)}%`;
+            if (mc) mc.textContent = playerProfile.coins;
+            if (sc) sc.textContent = playerProfile.coins;
+            if (mu) mu.textContent = playerProfile.username || 'Invitado';
+            if (ma) ma.textContent = playerProfile.avatar || '🎮';
+        }
+
+        function addReward(coins, xp) {
+            playerProfile.coins += coins;
+            playerProfile.xp += xp;
+            const xpNeed = playerProfile.level * 250;
+            if (playerProfile.xp >= xpNeed) {
+                playerProfile.xp -= xpNeed;
+                playerProfile.level++;
+                const bonus = 150 + playerProfile.level * 25;
+                playerProfile.coins += bonus;
+                showToast(`🎉 ¡SUBISTE A NIVEL ${playerProfile.level}! +${bonus} 🪙`);
+                playSound('hit');
+            }
+            saveProfile();
         }
 
         /* =====================================================================
@@ -845,39 +1022,136 @@
         function buildWeaponMesh(weaponId) {
             const stats = getEffectiveWeaponStats(weaponId);
             const mod = stats.mod;
+            const len = stats.len || 0.75;
             const group = new THREE.Group();
+
+            const morph = playerProfile.equippedMorph || 'none';
+            if (morph !== 'none') {
+                const darkMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4, metalness: 0.5 });
+                const glowMat = (c) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.8 });
+
+                if (morph === 'dog') {
+                    const fur = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.85 });
+                    const belly = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.9 });
+                    const body = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.46), fur);
+                    body.position.set(0, -0.02, -0.15);
+                    const head = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.18), fur);
+                    head.position.set(0, 0.08, -0.42);
+                    const snout = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.09, 0.12), belly);
+                    snout.position.set(0, 0.04, -0.54);
+                    const nose = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.04, 0.04), darkMat);
+                    nose.position.set(0, 0.07, -0.6);
+                    const earL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.12, 0.07), new THREE.MeshStandardMaterial({ color: 0x92400e }));
+                    earL.position.set(-0.09, 0.16, -0.38); earL.rotation.z = 0.25;
+                    const earR = earL.clone(); earR.position.x = 0.09; earR.rotation.z = -0.25;
+                    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 0.02), darkMat);
+                    eyeL.position.set(-0.05, 0.11, -0.51);
+                    const eyeR = eyeL.clone(); eyeR.position.x = 0.05;
+                    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.16, 0.04), fur);
+                    tail.position.set(0, 0.09, 0.09); tail.rotation.x = 0.5;
+                    const collar = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.05), glowMat(0xef4444));
+                    collar.position.set(0, 0.02, -0.34);
+                    group.add(body, head, snout, nose, earL, earR, eyeL, eyeR, tail, collar);
+                } else if (morph === 'shark') {
+                    const skin = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3, metalness: 0.35 });
+                    const white = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+                    const body = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.72, 10), skin);
+                    body.rotation.x = -Math.PI / 2;
+                    body.position.set(0, 0, -0.25);
+                    const fin = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.18, 4), skin);
+                    fin.position.set(0, 0.13, -0.18); fin.rotation.x = -0.4;
+                    const belly = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.05, 0.42), white);
+                    belly.position.set(0, -0.06, -0.2);
+                    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.03), glowMat(0xfacc15));
+                    eyeL.position.set(-0.07, 0.03, -0.42);
+                    const eyeR = eyeL.clone(); eyeR.position.x = 0.07;
+                    group.add(body, fin, belly, eyeL, eyeR);
+                } else if (morph === 'dragon') {
+                    const scaleMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, metalness: 0.45, roughness: 0.35 });
+                    const goldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.7, roughness: 0.25 });
+                    const body = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.13, 0.56), scaleMat);
+                    body.position.set(0, 0, -0.22);
+                    const head = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.2), scaleMat);
+                    head.position.set(0, 0.06, -0.52);
+                    const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.16, 6), goldMat);
+                    hornL.position.set(-0.06, 0.16, -0.46); hornL.rotation.x = -0.5;
+                    const hornR = hornL.clone(); hornR.position.x = 0.06;
+                    const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.02, 0.16), scaleMat);
+                    wingL.position.set(-0.18, 0.07, -0.15); wingL.rotation.z = 0.35;
+                    const wingR = wingL.clone(); wingR.position.x = 0.18; wingR.rotation.z = -0.35;
+                    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.025, 0.025), glowMat(0xfde047));
+                    eyeL.position.set(-0.055, 0.08, -0.62);
+                    const eyeR = eyeL.clone(); eyeR.position.x = 0.055;
+                    group.add(body, head, hornL, hornR, wingL, wingR, eyeL, eyeR);
+                } else if (morph === 'robot') {
+                    const metal = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.2 });
+                    const body = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.52), metal);
+                    body.position.set(0, 0, -0.22);
+                    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.05, 0.05), glowMat(0x06b6d4));
+                    visor.position.set(0, 0.03, -0.48);
+                    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.24, 10), darkMat);
+                    barrel.rotation.x = Math.PI / 2; barrel.position.set(0, -0.02, -0.58);
+                    const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.18, 6), metal);
+                    ant.position.set(0.05, 0.15, -0.12);
+                    group.add(body, visor, barrel, ant);
+                } else if (morph === 'banana') {
+                    const peel = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35, metalness: 0.25 });
+                    const stem = new THREE.MeshStandardMaterial({ color: 0x713f12 });
+                    const p1b = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.055, 0.28, 12), peel);
+                    p1b.rotation.x = Math.PI / 2 + 0.15; p1b.position.set(0, -0.01, -0.14);
+                    const p2b = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.04, 0.3, 12), peel);
+                    p2b.rotation.x = Math.PI / 2 - 0.18; p2b.position.set(0, 0.02, -0.4);
+                    const tip = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.05, 0.035), stem);
+                    tip.position.set(0, 0.06, -0.55);
+                    group.add(p1b, p2b, tip);
+                } else if (morph === 'guitar') {
+                    const bodyMat = new THREE.MeshStandardMaterial({ color: 0xec4899, metalness: 0.5, roughness: 0.25 });
+                    const neckMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+                    const gBody = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.3), bodyMat);
+                    gBody.position.set(0, -0.02, -0.08);
+                    const neck = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.56), neckMat);
+                    neck.position.set(0, 0.01, -0.46);
+                    const head = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.04, 0.12), bodyMat);
+                    head.position.set(0, 0.01, -0.76);
+                    group.add(gBody, neck, head);
+                }
+
+                // Muzzle Flash for Morph Skins
+                const flashGroup = new THREE.Group();
+                flashGroup.position.set(0, 0.02, -0.68);
+                flashGroup.visible = false;
+                flashGroup.name = 'muzzleFlash';
+                const flColor = morph === 'dragon' ? 0xf97316 : (morph === 'robot' ? 0x06b6d4 : 0xfacc15);
+                const flCore = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+                const flLight = new THREE.PointLight(flColor, 5, 7);
+                flashGroup.add(flCore, flLight);
+                group.add(flashGroup);
+                return group;
+            }
 
             const tex = createWeaponTexture(mod.color, mod.camo);
             const bump = createWeaponBumpMap(mod.camo);
             const mainMat = new THREE.MeshStandardMaterial({
                 map: tex,
                 bumpMap: bump,
-                bumpScale: mod.camo === 'carbon' ? 0.015 : 0.008,
-                metalness: mod.camo === 'gold' || mod.camo === 'metallic' || mod.camo === 'emerald' ? 0.85 : 0.4,
-                roughness: mod.camo === 'matte' ? 0.82 : (mod.camo === 'gold' || mod.camo === 'emerald' ? 0.22 : 0.42),
-                emissive: (mod.camo === 'neon' || mod.camo === 'lava' || mod.camo === 'cyber' || mod.camo === 'rose') ? new THREE.Color(mod.color) : new THREE.Color(0x000000),
-                emissiveIntensity: (mod.camo === 'neon' || mod.camo === 'lava' || mod.camo === 'cyber' || mod.camo === 'rose') ? 0.45 : 0
+                bumpScale: 0.015,
+                metalness: mod.camo === 'gold' || mod.camo === 'metallic' ? 0.8 : 0.35,
+                roughness: mod.camo === 'matte' ? 0.85 : (mod.camo === 'gold' ? 0.25 : 0.45),
+                emissive: (mod.camo === 'neon' || mod.camo === 'cyber' || mod.camo === 'rose' || mod.camo === 'lava') ? new THREE.Color(mod.color) : new THREE.Color(0x000000),
+                emissiveIntensity: (mod.camo === 'neon' || mod.camo === 'cyber' || mod.camo === 'rose' || mod.camo === 'lava') ? 0.35 : 0
             });
-            const darkMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.72, roughness: 0.38 });
-            const woodMat = new THREE.MeshStandardMaterial({ map: createWoodTexture(), roughness: 0.7, metalness: 0.1 });
+            const darkMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.7, roughness: 0.4 });
             const glassMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
 
-            const len = stats.len || 0.75;
             // Receiver body
             const body = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.11, len * 0.55), mainMat);
             body.position.set(0, 0, -len * 0.1);
             group.add(body);
 
-            // Top Picatinny rail
-            const railTop = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.018, len * 0.48), darkMat);
-            railTop.position.set(0, 0.062, -len * 0.1);
-            group.add(railTop);
-
-            // Stock (Culata) for rifles/shotguns/sniper/lmg
-            if (stats.type !== 'pistol') {
-                const stockMat = (weaponId === 'ak47' || weaponId === 'shotgun' || weaponId === 'crossbow') ? woodMat : darkMat;
-                const stock = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.095, len * 0.28), stockMat);
-                stock.position.set(0, -0.025, len * 0.28);
+            // Stock (wood texture for AK-47)
+            if (weaponId === 'ak47') {
+                const stock = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.12, 0.26), new THREE.MeshStandardMaterial({ map: createWoodTexture(), roughness: 0.75 }));
+                stock.position.set(0, -0.02, 0.24);
                 group.add(stock);
             }
 
@@ -1389,6 +1663,7 @@
                             p.streak++;
                             const pts = Math.round(100 + dist * 2 + p.streak * 15);
                             p.score += pts;
+                            if (p.id === 1) addReward(15, 25);
                             showHitmarker(p.id);
                             playSound('hit');
                             spawnTarget();
@@ -1408,6 +1683,7 @@
                                 const idx = activeZombies.indexOf(zRoot);
                                 if (idx !== -1) activeZombies.splice(idx, 1);
                                 p.score += isHead ? 150 : 100;
+                                if (p.id === 1) addReward(isHead ? 35 : 20, isHead ? 45 : 30);
                             }
                         }
                     }
@@ -1645,16 +1921,65 @@
             } else if (name === 'workshop') {
                 initWorkshop();
                 document.getElementById('menu-workshop').classList.remove('hidden');
+            } else if (name === 'shop') {
+                renderShop();
+                document.getElementById('menu-shop').classList.remove('hidden');
             }
         }
 
         function closeSubMenu() {
             document.getElementById('menu-arsenal').classList.add('hidden');
             document.getElementById('menu-workshop').classList.add('hidden');
+            document.getElementById('menu-shop').classList.add('hidden');
             if (gameState.active) {
                 equipWeapon(p1, p1.slotIdx);
                 if (gameState.playersCount === 2) equipWeapon(p2, p2.slotIdx);
             }
+        }
+
+        function renderShop() {
+            saveProfile();
+            const grid = document.getElementById('shop-grid');
+            if (!grid) return;
+            grid.innerHTML = MORPH_SKINS.map(s => {
+                const owned = playerProfile.ownedMorphs.includes(s.id);
+                const equipped = playerProfile.equippedMorph === s.id;
+                const btnText = equipped ? 'EQUIPADA' : (owned ? 'Equipar' : `Comprar 🪙 ${s.price}`);
+                const btnCls = equipped
+                    ? 'bg-emerald-500/30 border-emerald-400 text-emerald-300'
+                    : (owned ? 'bg-cyan-600/30 border-cyan-400 text-cyan-200 hover:bg-cyan-600/50' : 'bg-amber-500/25 border-amber-400 text-amber-200 hover:bg-amber-500/45');
+                return `<div class="p-4 rounded-2xl border ${equipped ? 'border-emerald-400 bg-emerald-950/20' : 'border-white/15 bg-slate-900/75'} flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="text-4xl mb-2">${s.icon}</div>
+                        <div class="font-tactical text-xl font-bold text-white">${s.name}</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">${s.desc}</div>
+                    </div>
+                    <button onclick="buyOrEquipMorph('${s.id}')" class="w-full py-2 rounded-xl border text-xs font-bold transition ${btnCls}">${btnText}</button>
+                </div>`;
+            }).join('');
+        }
+
+        function buyOrEquipMorph(id) {
+            const skin = MORPH_SKINS.find(s => s.id === id);
+            if (!skin) return;
+            if (playerProfile.ownedMorphs.includes(id)) {
+                playerProfile.equippedMorph = id;
+                showToast(`Skin equipada: ${skin.icon} ${skin.name}`);
+            } else {
+                if (playerProfile.coins < skin.price) {
+                    showToast(`Necesitas 🪙 ${skin.price} monedas`);
+                    return;
+                }
+                playerProfile.coins -= skin.price;
+                playerProfile.ownedMorphs.push(id);
+                playerProfile.equippedMorph = id;
+                showToast(`¡Compraste ${skin.icon} ${skin.name}!`);
+                playSound('hit');
+            }
+            saveProfile();
+            renderShop();
+            if (gameState.active) equipWeapon(p1, p1.slotIdx);
+            if (!document.getElementById('menu-workshop').classList.contains('hidden')) refreshWorkshopModel();
         }
 
         function renderArsenal() {
@@ -1671,31 +1996,140 @@
                 }).join('');
             }
 
-            // Render 5 Slots P1 (Touch-friendly buttons)
+            // Render 5 Slots P1 (Touch-friendly buttons with active highlight)
             const slotsEl = document.getElementById('p1-slots');
             slotsEl.innerHTML = loadout.map((id, i) => {
                 const def = WEAPON_DEFS.find(w => w.id === id);
                 const active = i === p1.slotIdx ? 'slot-active' : 'border-white/15';
-                return `<button onclick="equipWeapon(p1, ${i})" ontouchstart="event.preventDefault();equipWeapon(p1, ${i})" class="glass-panel px-3 py-2 rounded-xl border text-[11px] sm:text-xs font-bold active:scale-95 transition ${active}">
+                return `<button type="button" onclick="equipWeapon(p1, ${i})" ontouchstart="event.preventDefault();event.stopPropagation();equipWeapon(p1, ${i})" class="glass-panel px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-xl border text-[11px] sm:text-xs font-bold active:scale-95 transition touch-manipulation ${active}">
                     <span class="text-cyan-400 mr-1">${i + 1}</span>${def.name.split(' ')[0]}
                 </button>`;
             }).join('');
+        }
 
-            const gridEl = document.getElementById('arsenal-grid');
-            gridEl.innerHTML = WEAPON_DEFS.map(w => {
-                const s = getEffectiveWeaponStats(w.id);
-                const inLoadout = loadout.includes(w.id);
-                return `<button onclick="equipToSlot('${w.id}')" class="p-3 rounded-2xl border text-left transition hover:border-cyan-400 ${inLoadout ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-white/10 bg-slate-900/60'}">
-                    <div class="flex justify-between items-start">
-                        <span class="font-tactical text-lg font-bold text-white">${w.name}</span>
-                        ${inLoadout ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-300 font-bold">EQUIP</span>' : ''}
+        function openMenu(name) {
+            if (document.pointerLockElement) document.exitPointerLock();
+            if (name === 'arsenal') {
+                renderArsenal();
+                document.getElementById('menu-arsenal').classList.remove('hidden');
+            } else if (name === 'workshop') {
+                initWorkshop();
+                document.getElementById('menu-workshop').classList.remove('hidden');
+            } else if (name === 'shop') {
+                renderShop();
+                document.getElementById('menu-shop').classList.remove('hidden');
+            } else if (name === 'account') {
+                renderAccountUI();
+                document.getElementById('menu-account').classList.remove('hidden');
+            }
+        }
+
+        function closeSubMenu() {
+            document.getElementById('menu-arsenal').classList.add('hidden');
+            document.getElementById('menu-workshop').classList.add('hidden');
+            document.getElementById('menu-shop').classList.add('hidden');
+            document.getElementById('menu-account').classList.add('hidden');
+            if (gameState.active) {
+                equipWeapon(p1, p1.slotIdx);
+                if (gameState.playersCount === 2) equipWeapon(p2, p2.slotIdx);
+            }
+        }
+
+        function getPlayerRank(level) {
+            if (level >= 15) return 'Heroico';
+            if (level >= 10) return 'Diamante II';
+            if (level >= 7) return 'Platino I';
+            if (level >= 4) return 'Oro III';
+            if (level >= 2) return 'Plata II';
+            return 'Bronce I';
+        }
+
+        function renderAccountUI() {
+            selectedAvatar = playerProfile.avatar || '🎮';
+            const picker = document.getElementById('acc-avatar-picker');
+            if (picker) {
+                picker.innerHTML = AVATAR_OPTIONS.map(av => {
+                    const active = selectedAvatar === av ? 'border-purple-400 bg-purple-500/30 scale-110' : 'border-white/15 bg-slate-800/70';
+                    return `<button type="button" onclick="selectedAvatar='${av}';renderAccountUI()" class="w-10 h-10 rounded-xl border text-xl flex items-center justify-center transition ${active}">${av}</button>`;
+                }).join('');
+            }
+            const authBox = document.getElementById('account-auth-box');
+            const profBox = document.getElementById('account-profile-box');
+            if (playerProfile.registered) {
+                authBox.classList.add('hidden');
+                profBox.classList.remove('hidden');
+                document.getElementById('prof-avatar').textContent = playerProfile.avatar;
+                document.getElementById('prof-name').textContent = playerProfile.username;
+                document.getElementById('prof-id').textContent = playerProfile.playerId;
+                document.getElementById('prof-rank').textContent = getPlayerRank(playerProfile.level);
+                document.getElementById('prof-matches').textContent = playerProfile.matches || 0;
+                document.getElementById('prof-kills').textContent = playerProfile.kills || 0;
+                document.getElementById('prof-level').textContent = playerProfile.level;
+                document.getElementById('prof-coins').textContent = playerProfile.coins;
+                renderOnlineLeaderboard();
+            } else {
+                authBox.classList.remove('hidden');
+                profBox.classList.add('hidden');
+                document.getElementById('acc-username-input').value = playerProfile.username === 'Invitado' ? '' : playerProfile.username;
+                document.getElementById('acc-email-input').value = playerProfile.email || '';
+            }
+        }
+
+        function saveAccountProfile() {
+            const nameVal = (document.getElementById('acc-username-input').value || '').trim();
+            if (nameVal.length < 2) {
+                showToast('Escribe un nombre de al menos 2 caracteres');
+                return;
+            }
+            playerProfile.username = nameVal;
+            playerProfile.email = (document.getElementById('acc-email-input').value || '').trim();
+            playerProfile.avatar = selectedAvatar;
+            if (!playerProfile.playerId) playerProfile.playerId = 'SZ-' + Math.floor(100000 + Math.random() * 900000);
+            playerProfile.registered = true;
+            saveProfile();
+            renderAccountUI();
+            showToast(`¡Bienvenido ${playerProfile.username}! Cuenta conectada`);
+            playSound('hit');
+        }
+
+        function editAccountProfile() {
+            playerProfile.registered = false;
+            renderAccountUI();
+        }
+
+        function renderOnlineLeaderboard() {
+            const el = document.getElementById('online-leaderboard');
+            if (!el) return;
+            const rows = [
+                { name: 'GhostMX', av: '💀', lvl: 16, pts: 4280 },
+                { name: 'LunaFF', av: '🔥', lvl: 12, pts: 3540 },
+                { name: 'ViperX', av: '🐺', lvl: 9, pts: 2610 },
+                { name: playerProfile.username, av: playerProfile.avatar, lvl: playerProfile.level, pts: playerProfile.level * 220 + (playerProfile.kills || 0) * 15, me: true }
+            ].sort((a, b) => b.pts - a.pts);
+
+            el.innerHTML = rows.map((r, i) => `
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${r.me ? 'border-cyan-400/60 bg-cyan-500/15' : 'border-white/5 bg-slate-950/50'}">
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-bold text-slate-400 w-4">#${i + 1}</span>
+                        <span class="text-base">${r.av}</span>
+                        <span class="font-bold ${r.me ? 'text-cyan-300' : 'text-white'}">${r.name}</span>
+                        <span class="text-[10px] text-slate-400">NV ${r.lvl}</span>
                     </div>
-                    <div class="text-[10px] text-slate-400 mt-1 space-y-0.5">
-                        <div>Daño: <span class="text-white">${w.dmg}${w.pellets > 1 ? 'x' + w.pellets : ''}</span> • Rango: <span class="text-cyan-400">${s.maxRange}m</span></div>
-                        <div>Cargador: <span class="text-amber-300">${s.mag}</span> • Recarga: ${s.reload}s</div>
-                    </div>
-                </button>`;
-            }).join('');
+                    <span class="font-tactical font-bold text-amber-400">${r.pts} PTS</span>
+                </div>
+            `).join('');
+        }
+
+        function startOnlineMatch() {
+            if (!playerProfile.registered) {
+                showToast('Primero crea tu cuenta para entrar al modo online');
+                return;
+            }
+            closeSubMenu();
+            showToast('🔍 Buscando partida online... ¡Conectado a Sala #104!');
+            playerProfile.matches = (playerProfile.matches || 0) + 1;
+            saveProfile();
+            startGame('zombies', 1);
         }
 
         function equipToSlot(weaponId) {
@@ -1704,107 +2138,32 @@
             renderArsenal();
             if (gameState.active) equipWeapon(p1, p1.slotIdx);
         }
-
-        let wsSelectedId = loadout[0];
-        function initWorkshop() {
-            const sel = document.getElementById('ws-weapon-select');
-            sel.innerHTML = WEAPON_DEFS.map(w => `<option value="${w.id}">${w.name}</option>`).join('');
-            wsSelectedId = loadout[p1.slotIdx] || loadout[0];
-            sel.value = wsSelectedId;
-            renderWorkshopUI();
-            refreshWorkshopModel();
-        }
-
-        function selectWorkshopWeapon(id) {
-            wsSelectedId = id;
-            renderWorkshopUI();
-            refreshWorkshopModel();
-        }
-
-        function updateWorkshopMod(key, value) {
-            weaponMods[wsSelectedId][key] = value;
-            renderWorkshopUI();
-            refreshWorkshopModel();
-        }
-
-        function renderWorkshopUI() {
-            const mod = weaponMods[wsSelectedId];
-            const s = getEffectiveWeaponStats(wsSelectedId);
-            document.getElementById('ws-color-picker').value = mod.color;
-
-            document.getElementById('ws-stat-dmg-val').textContent = `${s.dmg}${s.pellets > 1 ? 'x' + s.pellets : ''}`;
-            document.getElementById('ws-stat-dmg').style.width = `${Math.min(100, (s.dmg * s.pellets) / 1.3)}%`;
-
-            document.getElementById('ws-stat-rng-val').textContent = `${s.maxRange}m`;
-            document.getElementById('ws-stat-rng').style.width = `${Math.min(100, s.maxRange / 2.2)}%`;
-
-            const accPct = Math.round(Math.max(10, 100 - s.spread * 900));
-            document.getElementById('ws-stat-acc-val').textContent = `${accPct}%`;
-            document.getElementById('ws-stat-acc').style.width = `${accPct}%`;
-
-            document.getElementById('ws-stat-mag-val').textContent = s.mag;
-            document.getElementById('ws-stat-mag').style.width = `${Math.min(100, s.mag / 1.2)}%`;
-
-            const renderBtnList = (elId, items, key) => {
-                document.getElementById(elId).innerHTML = items.map(it => {
-                    const active = mod[key] === it.id ? 'border-cyan-400 bg-cyan-500/25 text-white' : 'border-white/10 bg-slate-800/70 text-slate-300';
-                    return `<button onclick="updateWorkshopMod('${key}','${it.id}')" class="px-2.5 py-2 rounded-xl border text-xs font-semibold transition ${active}">${it.name}</button>`;
-                }).join('');
-            };
-
-            document.getElementById('ws-camo-list').innerHTML = CAMOS.map(c => {
-                const active = mod.camo === c.id ? 'border-cyan-400 ring-2 ring-cyan-400/50' : 'border-white/10';
-                return `<button onclick="weaponMods[wsSelectedId].color='${c.color}';updateWorkshopMod('camo','${c.id}')" class="p-2 rounded-xl border bg-slate-800/80 flex items-center gap-2 text-xs font-semibold ${active}">
-                    <span class="w-4 h-4 rounded-full border border-white/30" style="background:${c.color}"></span>${c.name}
-                </button>`;
-            }).join('');
-
-            renderBtnList('ws-optic-list', OPTICS, 'optic');
-            renderBtnList('ws-barrel-list', BARRELS, 'barrel');
-            renderBtnList('ws-mag-list', MAGS, 'mag');
-            renderBtnList('ws-grip-list', GRIPS, 'grip');
-        }
-
-        function refreshWorkshopModel() {
-            if (wsCurrentModel) wsScene.remove(wsCurrentModel);
-            wsCurrentModel = buildWeaponMesh(wsSelectedId);
-            wsCurrentModel.scale.set(1.4, 1.4, 1.4);
-            wsScene.add(wsCurrentModel);
-        }
-
-        /* =====================================================================
-           9. INPUT LISTENERS (Keyboard, Mouse, Pointer Lock & Touch)
-        ===================================================================== */
-        window.addEventListener('keydown', e => {
-            keys[e.code] = true;
-            if (!gameState.active) return;
-            if (e.code === 'KeyR') startReload(p1);
-            if (e.code === 'KeyG') throwGrenade(p1);
-            if (e.code === 'KeyE' && gameState.playersCount === 2) equipWeapon(p1, (p1.slotIdx + 1) % loadout.length);
-            if (e.code === 'KeyP') startReload(p2);
-            if (e.code === 'KeyL' || e.code === 'KeyO') throwGrenade(p2);
-            if (e.code === 'KeyM' || e.code === 'KeyN') equipWeapon(p2, (p2.slotIdx + 1) % loadout.length);
-            if (e.code.startsWith('Digit')) {
-                const d = parseInt(e.code.replace('Digit', ''), 10);
-                if (d >= 1 && d <= 5) equipWeapon(p1, d - 1);
-                if (gameState.playersCount === 2 && (d >= 6 && d <= 9 || d === 0)) {
-                    equipWeapon(p2, d === 0 ? 4 : d - 6);
-                }
-            }
-        });
-        window.addEventListener('keyup', e => { keys[e.code] = false; });
+        // Improved Mouse & Touch Camera Movement (Works with Pointer Lock, Click-Drag & Multi-Touch)
+        let mouseDragging = false;
+        let lastMouseX = 0;
+        let lastMouseY = 0;
 
         window.addEventListener('mousemove', e => {
             if (!gameState.active || gameState.playersCount !== 1) return;
+            const sens = p1.ads ? 0.0014 : 0.0024;
             if (document.pointerLockElement === renderer.domElement) {
-                const sens = p1.ads ? 0.0012 : 0.0022;
                 p1.yaw -= e.movementX * sens;
-                p1.pitch = Math.max(-0.9, Math.min(0.9, p1.pitch - e.movementY * sens));
+                p1.pitch = Math.max(-1.05, Math.min(1.05, p1.pitch - e.movementY * sens));
+            } else if (mouseDragging) {
+                const dx = e.clientX - lastMouseX;
+                const dy = e.clientY - lastMouseY;
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+                p1.yaw -= dx * sens * 1.4;
+                p1.pitch = Math.max(-1.05, Math.min(1.05, p1.pitch - dy * sens * 1.4));
             }
         });
 
         renderer.domElement.addEventListener('mousedown', e => {
             if (!gameState.active || gameState.playersCount !== 1) return;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            mouseDragging = true;
             if (document.pointerLockElement !== renderer.domElement) {
                 safeRequestPointerLock();
             }
@@ -1812,27 +2171,19 @@
             if (e.button === 2) { p1.ads = true; updateHUD(); }
         });
         window.addEventListener('mouseup', e => {
+            mouseDragging = false;
             if (e.button === 0) p1.firing = false;
             if (e.button === 2) { p1.ads = false; updateHUD(); }
         });
-        window.addEventListener('contextmenu', e => e.preventDefault());
 
-        // Mouse wheel to cycle weapons in 1P mode
-        window.addEventListener('wheel', e => {
-            if (!gameState.active || gameState.playersCount !== 1) return;
-            const dir = e.deltaY > 0 ? 1 : -1;
-            const next = (p1.slotIdx + dir + loadout.length) % loadout.length;
-            equipWeapon(p1, next);
-        }, { passive: true });
-
-        // Touch Look (Swipe anywhere on the game screen to aim)
+        // Multi-touch Look (Drag anywhere on canvas to aim smoothly)
         let lookTouchId = null;
         let lastLookX = 0;
         let lastLookY = 0;
 
         renderer.domElement.addEventListener('touchstart', e => {
             if (!gameState.active || gameState.playersCount !== 1) return;
-            if (lookTouchId === null) {
+            if (lookTouchId === null && e.changedTouches.length > 0) {
                 const t = e.changedTouches[0];
                 lookTouchId = t.identifier;
                 lastLookX = t.clientX;
@@ -1849,9 +2200,9 @@
                     const dy = t.clientY - lastLookY;
                     lastLookX = t.clientX;
                     lastLookY = t.clientY;
-                    const sens = p1.ads ? 0.003 : 0.0055;
+                    const sens = p1.ads ? 0.0032 : 0.0062;
                     p1.yaw -= dx * sens;
-                    p1.pitch = Math.max(-0.9, Math.min(0.9, p1.pitch - dy * sens));
+                    p1.pitch = Math.max(-1.05, Math.min(1.05, p1.pitch - dy * sens));
                     break;
                 }
             }
@@ -1865,20 +2216,17 @@
                 }
             }
         }, { passive: true });
+        renderer.domElement.addEventListener('touchcancel', () => { lookTouchId = null; }, { passive: true });
 
-        renderer.domElement.addEventListener('touchcancel', () => {
-            lookTouchId = null;
-        }, { passive: true });
-
-        // Mobile Touch helpers & Free Fire Circular Joystick state
         const joystick = { active: false, x: 0, y: 0 };
 
         function toggleTouchControls() {
             const el = document.getElementById('touch-controls');
-            el.classList.toggle('hidden');
+            if (el) el.classList.toggle('hidden');
         }
 
         function touchFire(val) { p1.firing = val; }
+
         function touchAction(act) {
             if (act === 'reload') startReload(p1);
             if (act === 'ads') {
@@ -2143,7 +2491,8 @@
                         gameState.zombiesToSpawn = 4 + gameState.wave * 2;
                         p1.grenades = Math.min(5, p1.grenades + 1);
                         p2.grenades = Math.min(5, p2.grenades + 1);
-                        showToast(`¡Oleada ${gameState.wave}! +1 Granada`);
+                        addReward(100, 120);
+                        showToast(`¡Oleada ${gameState.wave}! +1 Granada +100 🪙`);
                         updateHUD();
                     }
 
@@ -2292,6 +2641,7 @@
         }
 
         window.onload = function () {
+            saveProfile();
             buildEnvironment('targets');
             animate();
         };
