@@ -2138,6 +2138,102 @@
             renderArsenal();
             if (gameState.active) equipWeapon(p1, p1.slotIdx);
         }
+
+        /* =====================================================================
+           WORKSHOP / WEAPON MODIFIER LOGIC (Missing functions fix)
+        ===================================================================== */
+        let workshopWeaponId = 'm4a1';
+
+        function initWorkshop() {
+            const sel = document.getElementById('ws-weapon-select');
+            if (sel) {
+                sel.innerHTML = WEAPON_DEFS.map(w =>
+                    `<option value="${w.id}" ${w.id === workshopWeaponId ? 'selected' : ''}>${w.name}</option>`
+                ).join('');
+            }
+            selectWorkshopWeapon(workshopWeaponId);
+        }
+
+        function selectWorkshopWeapon(weaponId) {
+            if (!weaponMods[weaponId]) return;
+            workshopWeaponId = weaponId;
+            const mod = weaponMods[weaponId];
+
+            const colorPicker = document.getElementById('ws-color-picker');
+            if (colorPicker) colorPicker.value = mod.color || '#334155';
+
+            renderWorkshopOptionList('ws-camo-list', CAMOS, mod.camo, id => updateWorkshopMod('camo', id));
+            renderWorkshopOptionList('ws-optic-list', OPTICS, mod.optic, id => updateWorkshopMod('optic', id));
+            renderWorkshopOptionList('ws-barrel-list', BARRELS, mod.barrel, id => updateWorkshopMod('barrel', id));
+            renderWorkshopOptionList('ws-mag-list', MAGS, mod.mag, id => updateWorkshopMod('mag', id));
+            renderWorkshopOptionList('ws-grip-list', GRIPS, mod.grip, id => updateWorkshopMod('grip', id));
+            renderWorkshopOptionList('ws-morph-list', MORPH_SKINS, playerProfile.equippedMorph || 'none', id => buyOrEquipMorph(id));
+
+            refreshWorkshopModel();
+            updateWorkshopStats();
+        }
+
+        function renderWorkshopOptionList(containerId, items, activeId, onSelect) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            el.innerHTML = '';
+            items.forEach(item => {
+                const isActive = item.id === activeId;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-2.5 py-2 rounded-xl border text-xs font-bold transition truncate ${
+                    isActive
+                        ? 'slot-active text-white'
+                        : 'border-white/15 bg-slate-950/60 text-slate-300 hover:border-cyan-400/60'
+                }`;
+                btn.textContent = item.icon ? `${item.icon} ${item.name}` : item.name;
+                btn.addEventListener('click', () => onSelect(item.id));
+                el.appendChild(btn);
+            });
+        }
+
+        function updateWorkshopMod(key, value) {
+            const mod = weaponMods[workshopWeaponId];
+            if (!mod) return;
+            mod[key] = value;
+            if (key === 'camo') {
+                const camoDef = CAMOS.find(c => c.id === value);
+                if (camoDef) {
+                    mod.color = camoDef.color;
+                    const cp = document.getElementById('ws-color-picker');
+                    if (cp) cp.value = camoDef.color;
+                }
+            }
+            selectWorkshopWeapon(workshopWeaponId);
+        }
+
+        function refreshWorkshopModel() {
+            if (wsCurrentModel) {
+                wsScene.remove(wsCurrentModel);
+                wsCurrentModel = null;
+            }
+            wsCurrentModel = buildWeaponMesh(workshopWeaponId);
+            wsCurrentModel.position.set(0, -0.02, 0.05);
+            wsScene.add(wsCurrentModel);
+        }
+
+        function updateWorkshopStats() {
+            const s = getEffectiveWeaponStats(workshopWeaponId);
+            const accPct = Math.max(15, Math.min(100, Math.round((1 - s.spread * 10) * 100)));
+
+            const setBar = (id, valId, pct, text) => {
+                const bar = document.getElementById(id);
+                const label = document.getElementById(valId);
+                if (bar) bar.style.width = `${Math.max(5, Math.min(100, pct))}%`;
+                if (label) label.textContent = text;
+            };
+
+            setBar('ws-stat-dmg', 'ws-stat-dmg-val', (s.dmg * s.pellets) / 1.3, `${s.dmg * s.pellets}`);
+            setBar('ws-stat-rng', 'ws-stat-rng-val', s.maxRange / 2.2, `${s.maxRange}m`);
+            setBar('ws-stat-acc', 'ws-stat-acc-val', accPct, `${accPct}%`);
+            setBar('ws-stat-mag', 'ws-stat-mag-val', s.mag, `${s.mag}`);
+        }
+
         // Improved Mouse & Touch Camera Movement (Works with Pointer Lock, Click-Drag & Multi-Touch)
         let mouseDragging = false;
         let lastMouseX = 0;
